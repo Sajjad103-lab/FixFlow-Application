@@ -1,0 +1,16 @@
+
+> fixflow@1.0.0 seed
+> ts-node src/seed/run-seed.ts
+
+FixFlow seed completed (reproducible, IDs start from 1):
+  users: 6, categories: 4, requests: 8, feedback: 1
+
+Demo accounts:
+  REQUESTER   ali.requester@fixflow.test     Requester123
+  REQUESTER   sara.requester@fixflow.test    Requester123
+  TECHNICIAN  usman.tech@fixflow.test        Technician123
+  TECHNICIAN  bilal.tech@fixflow.test        Technician123
+  TECHNICIAN  zainab.tech@fixflow.test       Technician123
+  DISPATCHER  dispatcher@fixflow.test        Dispatcher123
+
+Note: storage is in memory. Start the server (npm run start:dev) to use this data over HTTP.

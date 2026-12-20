@@ -1,0 +1,60 @@
+PASS src/requests/dto/dto-validation.spec.ts
+  DTO validation rules
+    ✓ accepts a valid create-request body (9 ms)
+    ✓ trims text before measuring length and rejects whitespace-only values (2 ms)
+    ✓ rejects unknown fields
+    ✓ converts numeric query values and rejects fractions, malformed numbers and out-of-range values (3 ms)
+    ✓ applies the default page=1 and limit=10
+    ✓ validates the password rules without trimming the password (2 ms)
+    ✓ validates feedback rating (integer 1-5) and comment length (1 ms)
+
+PASS src/storage/in-memory-fixflow.store.spec.ts
+  InMemoryFixFlowStore
+    ✓ gives unique, stable IDs that start at 1 for every entity type (1 ms)
+    ✓ finds users by email ignoring case and surrounding spaces
+    ✓ returns copies, so changing a returned record does not change the stored one (1 ms)
+    ✓ returns history entries in the order they were added
+    ✓ runExclusive never runs two operations at the same time and keeps their order (38 ms)
+    ✓ keeps working after an exclusive operation fails (10 ms)
+    ✓ clearAll removes the data and restarts the ID counters
+
+PASS src/common/middleware/request-id.middleware.spec.ts
+  RequestIdMiddleware
+    ✓ creates a request ID, attaches it to the request and returns it in X-Request-Id (3 ms)
+    ✓ logs method, path (without query string), final status and duration when the response finishes - and no secrets (1 ms)
+
+PASS src/reports/reports.service.spec.ts
+  calculateAverageRating
+    ✓ returns null when there is no feedback
+    ✓ rounds to two decimal places (1 ms)
+    ✓ rounds exact halves up (107 / 40 = 2.675 -> 2.68)
+
+PASS src/common/interceptors/response-wrapper.interceptor.spec.ts
+  ResponseWrapperInterceptor
+    ✓ wraps a successful result as { success, data, requestId } (14 ms)
+    ✓ wraps an array result and a missing result (null) (1 ms)
+    ✓ does not wrap a response twice (1 ms)
+    ✓ lets errors pass through unchanged (they are never turned into a success) (1 ms)
+
+PASS src/requests/request-rules.spec.ts
+  request rules
+    ✓ allows OPEN -> ASSIGNED
+    ✓ allows OPEN -> CANCELLED
+    ✓ allows ASSIGNED -> IN_PROGRESS (3 ms)
+    ✓ allows IN_PROGRESS -> RESOLVED
+    ✓ allows RESOLVED -> CLOSED (1 ms)
+    ✓ allows RESOLVED -> OPEN
+    ✓ forbids every transition that is not listed (including all transitions out of CLOSED and CANCELLED) (14 ms)
+    ✓ throws 409 Conflict for a forbidden transition (6 ms)
+    ✓ treats every status except CLOSED and CANCELLED as active (1 ms)
+
+PASS src/common/pipes/require-at-least-one-field.pipe.spec.ts
+  RequireAtLeastOneFieldPipe
+    ✓ rejects an empty body, a body with only undefined values, and a missing body (18 ms)
+    ✓ accepts a body with at least one field
+
+Test Suites: 7 passed, 7 total
+Tests:       34 passed, 34 total
+Snapshots:   0 total
+Time:        4.582 s, estimated 6 s
+Ran all test suites.

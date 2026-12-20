@@ -1,0 +1,19 @@
+{
+  "name": "fixflow-web",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "lucide-react": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.454.0.tgz",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "prettier": "^3.10.1",
+    "vite": "6.4.6"
+  }
+}

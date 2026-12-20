@@ -1,0 +1,459 @@
+{
+  "info": {
+    "name": "FixFlow API - User smoke tests",
+    "description": "Simple login and profile checks for each seeded user. Run each user folder in order.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Ali Raza",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Login succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct user and role\", () => { pm.expect(json.data.user.email).to.eql(\"ali.requester@fixflow.test\"); pm.expect(json.data.user.role).to.eql(\"REQUESTER\"); });",
+                  "pm.environment.set(\"aliToken\", json.data.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"ali.requester@fixflow.test\",\n  \"password\": \"Requester123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Profile loads\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Profile belongs to Ali Raza\", () => { pm.expect(json.data.email).to.eql(\"ali.requester@fixflow.test\"); pm.expect(json.data.role).to.eql(\"REQUESTER\"); pm.expect(JSON.stringify(json.data)).not.to.match(/password|hash/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{aliToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Sara Khan",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Login succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct user and role\", () => { pm.expect(json.data.user.email).to.eql(\"sara.requester@fixflow.test\"); pm.expect(json.data.user.role).to.eql(\"REQUESTER\"); });",
+                  "pm.environment.set(\"saraToken\", json.data.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"sara.requester@fixflow.test\",\n  \"password\": \"Requester123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Profile loads\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Profile belongs to Sara Khan\", () => { pm.expect(json.data.email).to.eql(\"sara.requester@fixflow.test\"); pm.expect(json.data.role).to.eql(\"REQUESTER\"); pm.expect(JSON.stringify(json.data)).not.to.match(/password|hash/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{saraToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usman Tariq",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Login succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct user and role\", () => { pm.expect(json.data.user.email).to.eql(\"usman.tech@fixflow.test\"); pm.expect(json.data.user.role).to.eql(\"TECHNICIAN\"); });",
+                  "pm.environment.set(\"usmanToken\", json.data.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"usman.tech@fixflow.test\",\n  \"password\": \"Technician123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Profile loads\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Profile belongs to Usman Tariq\", () => { pm.expect(json.data.email).to.eql(\"usman.tech@fixflow.test\"); pm.expect(json.data.role).to.eql(\"TECHNICIAN\"); pm.expect(JSON.stringify(json.data)).not.to.match(/password|hash/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{usmanToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bilal Ahmed",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Login succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct user and role\", () => { pm.expect(json.data.user.email).to.eql(\"bilal.tech@fixflow.test\"); pm.expect(json.data.user.role).to.eql(\"TECHNICIAN\"); });",
+                  "pm.environment.set(\"bilalToken\", json.data.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"bilal.tech@fixflow.test\",\n  \"password\": \"Technician123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Profile loads\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Profile belongs to Bilal Ahmed\", () => { pm.expect(json.data.email).to.eql(\"bilal.tech@fixflow.test\"); pm.expect(json.data.role).to.eql(\"TECHNICIAN\"); pm.expect(JSON.stringify(json.data)).not.to.match(/password|hash/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{bilalToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zainab Malik",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Login succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct user and role\", () => { pm.expect(json.data.user.email).to.eql(\"zainab.tech@fixflow.test\"); pm.expect(json.data.user.role).to.eql(\"TECHNICIAN\"); });",
+                  "pm.environment.set(\"zainabToken\", json.data.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"zainab.tech@fixflow.test\",\n  \"password\": \"Technician123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Profile loads\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Profile belongs to Zainab Malik\", () => { pm.expect(json.data.email).to.eql(\"zainab.tech@fixflow.test\"); pm.expect(json.data.role).to.eql(\"TECHNICIAN\"); pm.expect(JSON.stringify(json.data)).not.to.match(/password|hash/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{zainabToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dina Dispatcher",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Login succeeds\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Correct user and role\", () => { pm.expect(json.data.user.email).to.eql(\"dispatcher@fixflow.test\"); pm.expect(json.data.user.role).to.eql(\"DISPATCHER\"); });",
+                  "pm.environment.set(\"dispatcherToken\", json.data.accessToken);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/api/auth/login",
+            "auth": {
+              "type": "noauth"
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dispatcher@fixflow.test\",\n  \"password\": \"Dispatcher123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Get profile",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "pm.test(\"Profile loads\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Profile belongs to Dina Dispatcher\", () => { pm.expect(json.data.email).to.eql(\"dispatcher@fixflow.test\"); pm.expect(json.data.role).to.eql(\"DISPATCHER\"); pm.expect(JSON.stringify(json.data)).not.to.match(/password|hash/i); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/users/me",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{dispatcherToken}}",
+                  "type": "string"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

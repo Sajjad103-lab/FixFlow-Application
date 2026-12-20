@@ -1,0 +1,5 @@
+export enum Role {
+  REQUESTER = 'REQUESTER',
+  TECHNICIAN = 'TECHNICIAN',
+  DISPATCHER = 'DISPATCHER',
+}

@@ -1,0 +1,1124 @@
+newman
+
+FixFlow API
+
+Folder 00 Authentication
+Sub-folder [201] Register requester (email is normalized)
+  POST http://localhost:3000/api/auth/register [201 Created, 503B, 135ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Role is REQUESTER, email normalized, no secrets
+
+Sub-folder [409] Duplicate registration (same email, different case)
+  POST http://localhost:3000/api/auth/register [409 Conflict, 384B, 95ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Role escalation attempt (role field)
+  POST http://localhost:3000/api/auth/register [400 Bad Request, 381B, 5ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+  Pass  role is rejected as unknown
+
+Sub-folder [400] Unknown field userId rejected
+  POST http://localhost:3000/api/auth/register [400 Bad Request, 383B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Validation: password without a digit
+  POST http://localhost:3000/api/auth/register [400 Bad Request, 391B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Validation: short name and bad email
+  POST http://localhost:3000/api/auth/register [400 Bad Request, 434B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Login new requester
+  POST http://localhost:3000/api/auth/login [200 OK, 727B, 89ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  tokenType is Bearer
+
+Sub-folder [401] Login with wrong password
+  POST http://localhost:3000/api/auth/login [401 Unauthorized, 376B, 83ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [401] Login with unknown email
+  POST http://localhost:3000/api/auth/login [401 Unauthorized, 376B, 8ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Login seeded ali
+  POST http://localhost:3000/api/auth/login [200 OK, 717B, 83ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Token is a JWT and no password data is returned
+
+Sub-folder [200] Login seeded sara
+  POST http://localhost:3000/api/auth/login [200 OK, 719B, 78ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Token is a JWT and no password data is returned
+
+Sub-folder [200] Login seeded usman
+  POST http://localhost:3000/api/auth/login [200 OK, 748B, 81ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Token is a JWT and no password data is returned
+
+Sub-folder [200] Login seeded bilal
+  POST http://localhost:3000/api/auth/login [200 OK, 748B, 99ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Token is a JWT and no password data is returned
+
+Sub-folder [200] Login seeded zainab
+  POST http://localhost:3000/api/auth/login [200 OK, 750B, 82ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Token is a JWT and no password data is returned
+
+Sub-folder [200] Login seeded dispatcher
+  POST http://localhost:3000/api/auth/login [200 OK, 723B, 99ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Token is a JWT and no password data is returned
+
+Sub-folder [200] My profile (GET /api/users/me)
+  GET http://localhost:3000/api/users/me [200 OK, 518B, 5ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Technician profile
+
+Folder 01 Token failures and cross-role operations
+Sub-folder [401] No token
+  GET http://localhost:3000/api/requests [401 Unauthorized, 414B, 6ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [401] Malformed Authorization header
+  GET http://localhost:3000/api/requests [401 Unauthorized, 414B, 7ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [401] Invalid token
+  GET http://localhost:3000/api/requests [401 Unauthorized, 371B, 3ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [401] Expired token (signed in the pre-request script)
+  -
+  | `Using "CryptoJS" is deprecated. Use "require('crypto-
+  | js')" instead.`
+  -
+  GET http://localhost:3000/api/requests [401 Unauthorized, 375B, 4ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+  Pass  Message says the token expired
+
+Sub-folder [403] Requester tries to assign (wrong role)
+  POST http://localhost:3000/api/requests/1/assign [403 Forbidden, 400B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Technician tries to create a request
+  POST http://localhost:3000/api/requests [403 Forbidden, 399B, 2ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Dispatcher tries to create a request (no impersonation)
+  POST http://localhost:3000/api/requests [403 Forbidden, 399B, 4ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Requester tries to create a category
+  POST http://localhost:3000/api/categories [403 Forbidden, 400B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Technician tries to read the dispatcher report
+  GET http://localhost:3000/api/reports/technicians [403 Forbidden, 400B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Requester tries to start work
+  POST http://localhost:3000/api/requests/2/start [403 Forbidden, 400B, 2ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Dispatcher tries to close a request
+  POST http://localhost:3000/api/requests/4/close [403 Forbidden, 399B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Folder 02 Service categories
+Sub-folder [200] List active categories
+  GET http://localhost:3000/api/categories [200 OK, 1.13kB, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Four seeded categories
+
+Sub-folder [201] Create category
+  POST http://localhost:3000/api/categories [201 Created, 552B, 7ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Active by default
+
+Sub-folder [409] Duplicate category name
+  POST http://localhost:3000/api/categories [409 Conflict, 383B, 3ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Validation: short name
+  POST http://localhost:3000/api/categories [400 Bad Request, 391B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Validation: short description
+  POST http://localhost:3000/api/categories [400 Bad Request, 401B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Validation: active must be a real boolean
+  POST http://localhost:3000/api/categories [400 Bad Request, 397B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Update category
+  PATCH http://localhost:3000/api/categories/5 [200 OK, 554B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Description changed
+
+Sub-folder [400] Empty update body
+  PATCH http://localhost:3000/api/categories/5 [400 Bad Request, 408B, 5ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Unknown field in update
+  PATCH http://localhost:3000/api/categories/5 [400 Bad Request, 379B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Malformed category ID
+  PATCH http://localhost:3000/api/categories/abc [400 Bad Request, 395B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [404] Unknown category ID
+  PATCH http://localhost:3000/api/categories/9999 [404 Not Found, 372B, 8ms]
+  Pass  Expected status 404
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 404
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [201] Sara creates a request in the new category
+  POST http://localhost:3000/api/requests [201 Created, 735B, 5ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Sara cancels it (keeps a historical record)
+  POST http://localhost:3000/api/requests/9/cancel [200 OK, 735B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Deactivate category
+  PATCH http://localhost:3000/api/categories/5 [200 OK, 555B, 5ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Now inactive
+
+Sub-folder [200] Deactivated category is not listed
+  GET http://localhost:3000/api/categories [200 OK, 1.13kB, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Not in the list
+
+Sub-folder [400] New request in deactivated category is rejected
+  POST http://localhost:3000/api/requests [400 Bad Request, 411B, 6ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Historical request is kept after deactivation
+  GET http://localhost:3000/api/requests/9 [200 OK, 1.01kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Still has the category
+
+Folder 03 Request validation and ownership
+Sub-folder [400] Short description
+  POST http://localhost:3000/api/requests [400 Bad Request, 402B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Short title
+  POST http://localhost:3000/api/requests [400 Bad Request, 393B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Whitespace-only title
+  POST http://localhost:3000/api/requests [400 Bad Request, 393B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Room too long
+  POST http://localhost:3000/api/requests [400 Bad Request, 391B, 5ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Fractional categoryId
+  POST http://localhost:3000/api/requests [400 Bad Request, 388B, 8ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] categoryId as string
+  POST http://localhost:3000/api/requests [400 Bad Request, 429B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid priority enum
+  POST http://localhost:3000/api/requests [400 Bad Request, 393B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Unknown field: status
+  POST http://localhost:3000/api/requests [400 Bad Request, 383B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Unknown field: requesterId
+  POST http://localhost:3000/api/requests [400 Bad Request, 388B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Non-existent category
+  POST http://localhost:3000/api/requests [400 Bad Request, 375B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [201] Create request (server sets owner, status, timestamps)
+  POST http://localhost:3000/api/requests [201 Created, 736B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Server-supplied fields
+
+Sub-folder [403] Other requester cannot read it
+  GET http://localhost:3000/api/requests/10 [403 Forbidden, 383B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Other requester cannot edit it
+  PATCH http://localhost:3000/api/requests/10 [403 Forbidden, 398B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Other requester cannot cancel it
+  POST http://localhost:3000/api/requests/10/cancel [403 Forbidden, 400B, 6ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Unassigned technician cannot read it
+  GET http://localhost:3000/api/requests/10 [403 Forbidden, 383B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Dispatcher can read it (details with history)
+  GET http://localhost:3000/api/requests/10 [200 OK, 886B, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Creation event exists
+
+Sub-folder [404] Unknown request ID
+  GET http://localhost:3000/api/requests/9999 [404 Not Found, 371B, 18ms]
+  Pass  Expected status 404
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 404
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Malformed request ID (abc)
+  GET http://localhost:3000/api/requests/abc [400 Bad Request, 395B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Malformed request ID (1.5)
+  GET http://localhost:3000/api/requests/1.5 [400 Bad Request, 395B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Folder 04 Edit and cancel
+Sub-folder [200] Edit own OPEN request (text is trimmed)
+  PATCH http://localhost:3000/api/requests/10 [200 OK, 728B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Edited, owner and status unchanged
+
+Sub-folder [400] Empty update body
+  PATCH http://localhost:3000/api/requests/10 [400 Bad Request, 408B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Prohibited field: status
+  PATCH http://localhost:3000/api/requests/10 [400 Bad Request, 383B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Prohibited field: assignedTechnicianId
+  PATCH http://localhost:3000/api/requests/10 [400 Bad Request, 398B, 9ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Whitespace-only title in update
+  PATCH http://localhost:3000/api/requests/10 [400 Bad Request, 393B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [201] Create a second request
+  POST http://localhost:3000/api/requests [201 Created, 736B, 6ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Cancel own OPEN request
+  POST http://localhost:3000/api/requests/11/cancel [200 OK, 736B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  CANCELLED
+
+Sub-folder [409] Cancel again (terminal state)
+  POST http://localhost:3000/api/requests/11/cancel [409 Conflict, 422B, 4ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [409] Edit a cancelled request
+  PATCH http://localhost:3000/api/requests/11 [409 Conflict, 404B, 4ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] History shows exactly create + cancel
+  GET http://localhost:3000/api/requests/11 [200 OK, 1.01kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  2 events
+
+Folder 05 Limits, capacity and invalid transitions
+Sub-folder [201] Create Plumbing request 1 of 4
+  POST http://localhost:3000/api/requests [201 Created, 740B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Create Plumbing request 2 of 4
+  POST http://localhost:3000/api/requests [201 Created, 740B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Create Plumbing request 3 of 4
+  POST http://localhost:3000/api/requests [201 Created, 740B, 4ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Create Plumbing request 4 of 4
+  POST http://localhost:3000/api/requests [201 Created, 740B, 4ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [409] Sixth active request is rejected
+  POST http://localhost:3000/api/requests [409 Conflict, 424B, 3ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+  Pass  Mentions the limit
+
+Sub-folder [200] Failed creation added nothing (5 OPEN requests)
+  GET http://localhost:3000/api/requests?status=OPEN [200 OK, 2.29kB, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  5 open
+
+Sub-folder [409] Unsupported category (Electrical request to a Plumbing/Furniture technician)
+  POST http://localhost:3000/api/requests/10/assign [409 Conflict, 428B, 3ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+  Pass  Category message
+
+Sub-folder [400] Unknown technician
+  POST http://localhost:3000/api/requests/10/assign [400 Bad Request, 379B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] A requester is not a technician
+  POST http://localhost:3000/api/requests/10/assign [400 Bad Request, 376B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid technicianId type
+  POST http://localhost:3000/api/requests/10/assign [400 Bad Request, 433B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Assign job 1 to Bilal
+  POST http://localhost:3000/api/requests/12/assign [200 OK, 736B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  ASSIGNED
+
+Sub-folder [200] Assign job 2 to Bilal
+  POST http://localhost:3000/api/requests/13/assign [200 OK, 736B, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Assign job 3 to Bilal
+  POST http://localhost:3000/api/requests/14/assign [200 OK, 736B, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [409] Fourth job for Bilal is rejected
+  POST http://localhost:3000/api/requests/15/assign [409 Conflict, 408B, 6ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+  Pass  Mentions capacity
+
+Sub-folder [200] Failed assignment left the request and its history unchanged
+  GET http://localhost:3000/api/requests/15 [200 OK, 890B, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Still OPEN with 1 history event
+
+Sub-folder [409] Completion before starting
+  POST http://localhost:3000/api/requests/12/resolve [409 Conflict, 420B, 3ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Unassigned technician tries to start
+  POST http://localhost:3000/api/requests/12/start [403 Forbidden, 403B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Unassigned technician tries to resolve
+  POST http://localhost:3000/api/requests/12/resolve [403 Forbidden, 406B, 4ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [409] Edit after assignment
+  PATCH http://localhost:3000/api/requests/12 [409 Conflict, 403B, 2ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [409] Cancel after assignment
+  POST http://localhost:3000/api/requests/12/cancel [409 Conflict, 421B, 2ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [409] Assign an already ASSIGNED request
+  POST http://localhost:3000/api/requests/12/assign [409 Conflict, 420B, 3ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [409] Close before resolved
+  POST http://localhost:3000/api/requests/12/close [409 Conflict, 418B, 2ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Assigned technician starts work
+  POST http://localhost:3000/api/requests/12/start [200 OK, 739B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  IN_PROGRESS
+
+Sub-folder [409] Start twice
+  POST http://localhost:3000/api/requests/12/start [409 Conflict, 426B, 2ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Resolution note too short
+  POST http://localhost:3000/api/requests/12/resolve [400 Bad Request, 405B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Resolve with a valid note
+  POST http://localhost:3000/api/requests/12/resolve [200 OK, 789B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  RESOLVED with note
+
+Sub-folder [400] Reopen reason too short
+  POST http://localhost:3000/api/requests/12/reopen [400 Bad Request, 395B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Owner closes the RESOLVED request
+  POST http://localhost:3000/api/requests/12/close [200 OK, 787B, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  CLOSED
+
+Sub-folder [409] CLOSED is terminal (reopen)
+  POST http://localhost:3000/api/requests/12/reopen [409 Conflict, 414B, 3ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Folder 06 Main workflow, feedback and dashboards
+Sub-folder [201] Sara creates an Electrical request
+  POST http://localhost:3000/api/requests [201 Created, 736B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Dispatcher assigns Usman
+  POST http://localhost:3000/api/requests/16/assign [200 OK, 732B, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Usman starts
+  POST http://localhost:3000/api/requests/16/start [200 OK, 735B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Usman resolves
+  POST http://localhost:3000/api/requests/16/resolve [200 OK, 782B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [409] Feedback before CLOSED is rejected
+  POST http://localhost:3000/api/requests/16/feedback [409 Conflict, 416B, 5ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [403] Another requester cannot give feedback
+  POST http://localhost:3000/api/requests/16/feedback [403 Forbidden, 413B, 5ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Sara confirms (close)
+  POST http://localhost:3000/api/requests/16/close [200 OK, 780B, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [400] Rating 0 rejected
+  POST http://localhost:3000/api/requests/16/feedback [400 Bad Request, 392B, 5ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Rating 4.5 rejected
+  POST http://localhost:3000/api/requests/16/feedback [400 Bad Request, 392B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Rating as string rejected
+  POST http://localhost:3000/api/requests/16/feedback [400 Bad Request, 481B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Comment longer than 500 characters
+  POST http://localhost:3000/api/requests/16/feedback [400 Bad Request, 389B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [201] Submit feedback (rating 5)
+  POST http://localhost:3000/api/requests/16/feedback [201 Created, 507B, 4ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Attributed to Usman
+
+Sub-folder [409] Duplicate feedback
+  POST http://localhost:3000/api/requests/16/feedback [409 Conflict, 396B, 4ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Details: chronological history, assignment and feedback
+  GET http://localhost:3000/api/requests/16 [200 OK, 1.62kB, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Full audit trail
+
+Sub-folder [200] Technician can view history of assigned work
+  GET http://localhost:3000/api/requests/16 [200 OK, 1.62kB, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  5 events
+
+Sub-folder [200] Requester dashboard
+  GET http://localhost:3000/api/dashboard [200 OK, 496B, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Requester counts by status
+
+Sub-folder [200] Technician dashboard
+  GET http://localhost:3000/api/dashboard [200 OK, 573B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Technician counts and workload
+
+Sub-folder [200] Dispatcher dashboard
+  GET http://localhost:3000/api/dashboard [200 OK, 1.29kB, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  System-wide counts, categories and technician workload
+
+Sub-folder [200] Technician ratings report (count + average)
+  GET http://localhost:3000/api/reports/technicians [200 OK, 614B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Usman: 2 ratings (4 seeded + 5), average 4.5; Zainab: null
+
+Folder 07 Reopening and reassignment (Ali, seeded request 4)
+Sub-folder [201] Create a 5th active request for Ali
+  POST http://localhost:3000/api/requests [201 Created, 740B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [409] Reopen is rejected when the owner already has 5 active requests
+  POST http://localhost:3000/api/requests/4/reopen [409 Conflict, 414B, 4ms]
+  Pass  Expected status 409
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 409
+  Pass  X-Request-Id header is present even on errors
+  Pass  Mentions the limit
+
+Sub-folder [200] Rejected reopen changed nothing
+  GET http://localhost:3000/api/requests/4 [200 OK, 1.43kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Still RESOLVED, 4 events
+
+Sub-folder [200] Ali cancels the 5th request to free a slot
+  POST http://localhost:3000/api/requests/17/cancel [200 OK, 740B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Reopen with a reason
+  POST http://localhost:3000/api/requests/4/reopen [200 OK, 762B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  OPEN and assignment cleared
+
+Sub-folder [200] History is retained and includes the reopen
+  GET http://localhost:3000/api/requests/4 [200 OK, 1.47kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  5 events, last is the reopen with its reason
+
+Sub-folder [403] Previous technician no longer has access
+  GET http://localhost:3000/api/requests/4 [403 Forbidden, 383B, 3ms]
+  Pass  Expected status 403
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 403
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Reassign to a different technician (Usman)
+  POST http://localhost:3000/api/requests/4/assign [200 OK, 763B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Usman starts
+  POST http://localhost:3000/api/requests/4/start [200 OK, 766B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Usman resolves
+  POST http://localhost:3000/api/requests/4/resolve [200 OK, 825B, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Ali closes
+  POST http://localhost:3000/api/requests/4/close [200 OK, 823B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Feedback goes to the technician of the final repair
+  POST http://localhost:3000/api/requests/4/feedback [201 Created, 488B, 4ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Attributed to Usman, not Bilal
+
+Sub-folder [200] Ratings: Usman 3 ratings avg 4, Bilal none
+  GET http://localhost:3000/api/reports/technicians [200 OK, 612B, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Attribution and rounding
+
+Folder 08 Search, filters, pagination and scoping
+Sub-folder [200] Default pagination (page 1, limit 10), newest first
+  GET http://localhost:3000/api/requests [200 OK, 4.26kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Defaults and sort order
+
+Sub-folder [200] Page 2 with limit 3
+  GET http://localhost:3000/api/requests?page=2&limit=3 [200 OK, 1.61kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Pagination totals
+
+Sub-folder [200] Maximum limit 50 is accepted
+  GET http://localhost:3000/api/requests?limit=50 [200 OK, 7.16kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Case-insensitive title search (lower case)
+  GET http://localhost:3000/api/requests?search=leak [200 OK, 1.29kB, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  All titles contain leak
+
+Sub-folder [200] Case-insensitive title search (UPPER CASE) gives the same total
+  GET http://localhost:3000/api/requests?search=LEAK [200 OK, 1.29kB, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Same total
+
+Sub-folder [200] Combined search + category + status + priority
+  GET http://localhost:3000/api/requests?search=leak&categoryId=2&status=ASSIGNED&priority=HIGH [200 OK, 826B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Every item matches every filter
+
+Sub-folder [200] Requester sees only own records (totals after scoping)
+  GET http://localhost:3000/api/requests?limit=50 [200 OK, 2.45kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Only Ali's requests
+
+Sub-folder [200] Requester search cannot reveal other users' titles
+  GET http://localhost:3000/api/requests?search=lights [200 OK, 440B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  No results
+
+Sub-folder [200] Technician sees only assigned records
+  GET http://localhost:3000/api/requests?limit=50 [200 OK, 2.57kB, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Only Usman's assignments
+
+Sub-folder [200] Technician with no assignments sees an empty list
+  GET http://localhost:3000/api/requests [200 OK, 440B, 4ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Empty
+
+Sub-folder [400] Invalid query: page=0
+  GET http://localhost:3000/api/requests?page=0 [400 Bad Request, 374B, 2ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: page=1.5
+  GET http://localhost:3000/api/requests?page=1.5 [400 Bad Request, 405B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: page=abc
+  GET http://localhost:3000/api/requests?page=abc [400 Bad Request, 405B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: limit=0
+  GET http://localhost:3000/api/requests?limit=0 [400 Bad Request, 381B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: limit=51
+  GET http://localhost:3000/api/requests?limit=51 [400 Bad Request, 381B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: limit=abc
+  GET http://localhost:3000/api/requests?limit=abc [400 Bad Request, 446B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: status=FINISHED
+  GET http://localhost:3000/api/requests?status=FINISHED [400 Bad Request, 431B, 2ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: priority=URGENT
+  GET http://localhost:3000/api/requests?priority=URGENT [400 Bad Request, 393B, 3ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: categoryId=0
+  GET http://localhost:3000/api/requests?categoryId=0 [400 Bad Request, 388B, 2ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] Invalid query: unknown=1
+  GET http://localhost:3000/api/requests?unknown=1 [400 Bad Request, 384B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+Folder 09 Concurrency (parallel requests)
+Sub-folder [201] Setup: Sara creates IT Support request A
+  POST http://localhost:3000/api/requests [201 Created, 741B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Setup: Sara creates IT Support request B
+  POST http://localhost:3000/api/requests [201 Created, 741B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] 4 simultaneous assignments to Zainab (capacity 3)
+  POST http://localhost:3000/api/requests/1/assign   POST http://localhost:3000/api/requests/6/assign   POST http://localhost:3000/api/requests/18/assign   POST http://localhost:3000/api/requests/19/assign [200 OK, 766B, 9ms]
+[200 OK, 768B, 14ms]
+[200 OK, 737B, 18ms]
+[409 Conflict, 408B, 21ms]
+  GET http://localhost:3000/api/dashboard [200 OK, 573B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Exactly 3 succeed and 1 is rejected
+  Pass  Technician workload is exactly 3 (limit held)
+
+Sub-folder [200] The rejected assignment left no trace
+  GET http://localhost:3000/api/requests/19 [200 OK, 891B, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Still OPEN, unassigned, 1 history event
+
+Sub-folder [201] Setup: register a new requester for the race
+  POST http://localhost:3000/api/auth/register [201 Created, 506B, 81ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] Setup: log in the racer
+  POST http://localhost:3000/api/auth/login [200 OK, 730B, 82ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Setup: racer creates request 1 of 3
+  POST http://localhost:3000/api/requests [201 Created, 743B, 5ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Setup: racer creates request 2 of 3
+  POST http://localhost:3000/api/requests [201 Created, 743B, 4ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [201] Setup: racer creates request 3 of 3
+  POST http://localhost:3000/api/requests [201 Created, 743B, 3ms]
+  Pass  Expected status 201
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [200] 4 simultaneous creations with 3 active requests (limit 5)
+  POST http://localhost:3000/api/requests   POST http://localhost:3000/api/requests   POST http://localhost:3000/api/requests   POST http://localhost:3000/api/requests [201 Created, 707B, 6ms]
+[201 Created, 707B, 9ms]
+[409 Conflict, 424B, 18ms]
+[409 Conflict, 424B, 19ms]
+  GET http://localhost:3000/api/dashboard [200 OK, 496B, 2ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Exactly 2 succeed and 2 are rejected
+  Pass  The requester has exactly 5 active requests
+
+Sub-folder [200] 5 simultaneous registrations with the same email
+  POST http://localhost:3000/api/auth/register   POST http://localhost:3000/api/auth/register   POST http://localhost:3000/api/auth/register   POST http://localhost:3000/api/auth/register   POST http://localhost:3000/api/auth/register [201 Created, 503B, 105ms]
+[409 Conflict, 384B, 366ms]
+[409 Conflict, 384B, 368ms]
+[409 Conflict, 384B, 372ms]
+[409 Conflict, 384B, 447ms]
+  POST http://localhost:3000/api/auth/login [200 OK, 727B, 86ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+  Pass  Exactly one registration succeeds
+
+Folder 10 Request tracing
+Sub-folder [404] Unknown route still gets a request ID
+  GET http://localhost:3000/api/does-not-exist [404 Not Found, 375B, 3ms]
+  Pass  Expected status 404
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 404
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [200] Success wrapper on a read
+  GET http://localhost:3000/api/categories [200 OK, 1.13kB, 3ms]
+  Pass  Expected status 200
+  Pass  Body is wrapped as { success: true, data, requestId }
+  Pass  requestId in body equals the X-Request-Id header
+
+Sub-folder [401] 401 is a standard error (not wrapped)
+  GET http://localhost:3000/api/categories [401 Unauthorized, 414B, 2ms]
+  Pass  Expected status 401
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 401
+  Pass  X-Request-Id header is present even on errors
+
+Sub-folder [400] 400 is a standard error (not wrapped)
+  POST http://localhost:3000/api/requests [400 Bad Request, 746B, 4ms]
+  Pass  Expected status 400
+  Pass  Error is a standard Nest error (not wrapped as success) with statusCode 400
+  Pass  X-Request-Id header is present even on errors
+
+------------------------------------------------------------------
+|                         |          executed |           failed |
+--------------------------+-------------------+-------------------
+|              iterations |                 1 |                0 |
+--------------------------+-------------------+-------------------
+|                requests |               182 |                0 |
+--------------------------+-------------------+-------------------
+|            test-scripts |               169 |                0 |
+--------------------------+-------------------+-------------------
+|      prerequest-scripts |                 7 |                0 |
+--------------------------+-------------------+-------------------
+|              assertions |               566 |                0 |
+------------------------------------------------------------------
+| total run duration: 5.1s                                       |
+------------------------------------------------------------------
+| total data received: 68.59kB (approx)                          |
+------------------------------------------------------------------
+| average response time: 19ms [min: 2ms, max: 447ms, s.d.: 60ms] |
+------------------------------------------------------------------
